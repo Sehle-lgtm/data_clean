@@ -1,0 +1,46 @@
+Rapport filtre des erreurs de facturation - SMELEC
+==================================================
+Nombre total de lignes originales : 3,066,766
+Lignes nettoyées                  : 2,173,150 (70.86%)
+Lignes supprimées                 : 893,616 (29.14%)
+
+Détail des erreurs:
+  ❌ Valeurs manquantes dans colonnes critiques: 71,743 lignes (2.34%)
+      → passenger_count: 71743
+      → trip_distance: 0
+      → PULocationID: 0
+      → DOLocationID: 0
+      → fare_amount: 0
+      → total_amount: 0
+      → tpep_pickup_datetime: 0
+      → tpep_dropoff_datetime: 0
+  ❌ Tarif négatif ou zéro: 26,093 lignes (0.85%)
+      → Valeur minimale: -900.0
+      → Valeur maximale: 0.0
+      → Moyenne: -18.39
+  ❌ Total final négatif ou zéro: 0 lignes (0.00%)
+  ❌ Distance de trajet nulle ou négative: 34,749 lignes (1.13%)
+  ❌ Nombre de passagers incohérent: 49,965 lignes (1.63%)
+      → 0.0: 49953
+      → 8.0: 7
+      → 7.0: 5
+  ❌ Heure de dépose avant ou égale à l'heure de prise: 63 lignes (0.00%)
+  ❌ Courses hors de janvier 2023: 42 lignes (0.00%)
+  ❌ Total final non concordant avec ses composants: 710,961 lignes (23.18%)
+  ❌ Pourboire enregistré avec paiement en espèces: 28 lignes (0.00%)
+
+Statistiques générales - Avant nettoyage:
+                               Mesure  Moyenne  Minimum   Maximum  Médiane  Écart-type
+          Tarif de base (fare_amount)    18.37  -900.00   1160.10    12.80       17.81
+           Total final (total_amount)    27.02  -751.00   1169.40    20.16       22.16
+             Distance (trip_distance)     3.85     0.00 258928.15     1.80      249.58
+Nombre de passagers (passenger_count)     1.36     0.00      9.00     1.00        0.90
+               Pourboire (tip_amount)     3.37   -96.22    380.80     2.72        3.83
+
+Statistiques générales - Après nettoyage:
+                               Mesure  Moyenne  Minimum  Maximum  Médiane  Écart-type
+          Tarif de base (fare_amount)    19.04     0.01  1160.10    12.80       17.62
+           Total final (total_amount)    27.95     1.01  1169.40    20.41       22.08
+             Distance (trip_distance)     3.59     0.01 14098.55     1.83       25.42
+Nombre de passagers (passenger_count)     1.42     1.00     6.00     1.00        0.95
+               Pourboire (tip_amount)     3.47     0.00   380.80     2.80        3.90
